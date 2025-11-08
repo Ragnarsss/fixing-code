@@ -1,0 +1,617 @@
+/* ========================================
+   OPTIMIZACIÓN MÓVIL
+   Frontend - InteractiveMapUCN
+   ======================================== */
+
+/* ========================================
+   BREAKPOINTS ESTANDARIZADOS
+   ======================================== */
+/* 
+  Mobile: 0px - 767px
+  Tablet: 768px - 1023px
+  Desktop: 1024px+
+*/
+
+/* ========================================
+   BASE MÓVIL (0px - 767px)
+   ======================================== */
+@media (max-width: 767px) {
+  /* === LAYOUT GENERAL === */
+  .App {
+    height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    overflow-y: auto; /* Permitir scroll vertical */
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* === PANEL LATERAL MÓVIL === */
+  .Panel {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Oculto por defecto */
+    width: 85vw;
+    max-width: 320px;
+    height: 100vh;
+    z-index: var(--z-modal);
+    transition: left 0.3s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .Panel.mobile-open {
+    left: 0;
+  }
+
+  /* Botón hamburguesa para abrir panel */
+  .mobile-menu-toggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: var(--z-map-controls);
+    background: white;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+  }
+
+  /* Overlay cuando el panel está abierto */
+  .mobile-panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: calc(var(--z-modal) - 1);
+    display: none;
+  }
+
+  .mobile-panel-overlay.active {
+    display: block;
+  }
+
+  /* === MAPA === */
+  .Mapa {
+    flex: 1;
+    width: 100%;
+    min-height: calc(100vh - 60px); /* Espacio para controles */
+    position: relative;
+  }
+
+  .map-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  /* === FILTROS DEL MAPA MÓVIL === */
+  .map-filters-container {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    flex-direction: column;
+    width: 90%;
+    max-width: 350px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .map-filter {
+    min-width: 100%;
+  }
+
+  .map-filter label {
+    font-size: 11px;
+  }
+
+  .map-select {
+    font-size: 13px;
+    padding: 10px;
+    min-height: 44px;
+  }
+
+  .clear-filters-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
+  /* === INDICADORES EN EL MAPA === */
+  .selected-route-indicator,
+  .reset-view-btn,
+  .coordinate-detection-indicator,
+  .error-indicator {
+    top: 70px; /* Debajo del botón hamburguesa */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    padding: 8px 15px;
+    max-width: 85%;
+    text-align: center;
+  }
+
+  /* === CONTROLES DE ZOOM DE LEAFLET === */
+  .leaflet-control-zoom {
+    position: fixed !important;
+    bottom: 180px !important; /* Encima de los filtros */
+    right: 15px !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .leaflet-control-zoom a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 44px !important;
+    font-size: 22px !important;
+  }
+
+  /* === MODALES MÓVILES === */
+  .building-form-overlay,
+  .route-form-overlay,
+  .route-list-overlay,
+  .building-list-overlay,
+  .room-management-overlay {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .building-form-container,
+  .route-form-container,
+  .route-list-container,
+  .building-list-modal,
+  .room-management-container {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  /* Headers de modales */
+  .building-form-header,
+  .route-form-header,
+  .route-list-header,
+  .building-list-header,
+  .room-management-header {
+    border-radius: 0;
+    padding: 15px;
+  }
+
+  .building-form-header h3,
+  .route-form-header h3,
+  .route-list-header h3,
+  .building-list-header h2,
+  .room-management-header h3 {
+    font-size: 16px;
+  }
+
+  /* Contenido de modales */
+  .building-form,
+  .route-form,
+  .route-list-content,
+  .building-list-content,
+  .rooms-list {
+    padding: 15px;
+  }
+
+  /* === FORMULARIOS MÓVILES === */
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 16px; /* Evita zoom automático en iOS */
+    min-height: 48px;
+  }
+
+  .coordinates-inputs,
+  .form-row,
+  .room-fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* === ACCIONES DE FORMULARIOS === */
+  .form-actions,
+  .building-actions,
+  .route-actions,
+  .room-actions,
+  .edit-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-actions .btn,
+  .building-actions button,
+  .route-actions button,
+  .room-actions button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* === LISTAS Y GRIDS === */
+  .buildings-grid,
+  .routes-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* === CARDS === */
+  .building-card,
+  .route-card {
+    margin-bottom: 10px;
+  }
+
+  .building-meta,
+  .route-stats {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .route-stats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 8px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+
+  .stat-value {
+    font-size: 12px;
+  }
+
+  /* === SECCIÓN DE PUNTOS DE RUTA === */
+  .points-list {
+    max-height: 150px;
+  }
+
+  .point-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .point-coords {
+    font-size: 10px;
+  }
+
+  .point-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .remove-btn,
+  .clear-btn {
+    width: 100%;
+  }
+
+  /* === DROPDOWN MENU === */
+  .dropdown-menu {
+    max-height: 250px;
+  }
+
+  .dropdown-menu button {
+    font-size: 13px;
+    padding: 12px;
+    min-height: 44px;
+  }
+
+  /* === ESTADÍSTICAS DEL PANEL === */
+  .panel-stats {
+    gap: 6px;
+  }
+
+  .stat-item {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  /* === BOTONES ESPECIALES === */
+  .coordinate-detection-btn,
+  .sync-btn,
+  .logout-btn {
+    min-height: 48px;
+    font-size: 13px;
+  }
+
+  /* === FILTROS DE BÚSQUEDA === */
+  .search-input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .filter-buttons {
+    justify-content: flex-start;
+  }
+
+  .filter-btn {
+    font-size: 11px;
+    padding: 8px 12px;
+    min-height: 36px;
+  }
+
+  /* === ROOM MANAGEMENT === */
+  .room-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .room-actions {
+    align-self: flex-end;
+  }
+
+  /* === ROUTE CALCULATOR (si existe) === */
+  .route-calculator-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 70vh;
+    border-radius: 16px 16px 0 0;
+    overflow-y: auto;
+  }
+
+  /* === MINIMIZED VIEW === */
+  .route-form-container.minimized {
+    width: 90%;
+    max-height: 150px;
+    bottom: 15px;
+    top: auto;
+  }
+
+  .minimized-header {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .minimized-header h4 {
+    font-size: 13px;
+  }
+
+  /* === TOUCH IMPROVEMENTS === */
+  button,
+  .btn,
+  a {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Aumentar área de toque para elementos pequeños */
+  .close-btn,
+  .remove-room-btn,
+  .clear-capture-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* === LEAFLET MARKERS MOBILE === */
+  .leaflet-marker-icon {
+    touch-action: none;
+  }
+
+  /* === TEXTO Y TIPOGRAFÍA === */
+  body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  h4 {
+    font-size: 16px;
+  }
+  h5 {
+    font-size: 14px;
+  }
+  h6 {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   TABLET (768px - 1023px)
+   ======================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .Panel {
+    width: 260px;
+  }
+
+  .map-filters-container {
+    max-width: 80%;
+  }
+
+  .buildings-grid,
+  .routes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal-container {
+    width: 85%;
+    max-width: 700px;
+  }
+}
+
+/* ========================================
+   LANDSCAPE MOBILE (orientación horizontal)
+   ======================================== */
+@media (max-width: 767px) and (orientation: landscape) {
+  .Panel {
+    max-width: 40vw;
+  }
+
+  .map-filters-container {
+    bottom: 10px;
+    padding: 8px;
+  }
+
+  .modal-container {
+    max-height: 95vh;
+  }
+
+  .leaflet-control-zoom {
+    bottom: 120px !important;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE (menor a 480px)
+   ======================================== */
+@media (max-width: 480px) {
+  .map-filters-container {
+    width: 95%;
+    padding: 10px;
+  }
+
+  .selected-route-indicator,
+  .reset-view-btn {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .mobile-menu-toggle {
+    width: 44px;
+    height: 44px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .route-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .point-type {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+}
+
+/* ========================================
+   UTILIDADES RESPONSIVE
+   ======================================== */
+
+/* Ocultar en móvil */
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Ocultar en tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+/* Ocultar en desktop */
+@media (min-width: 1024px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* Mostrar solo en móvil */
+.show-mobile {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .show-mobile {
+    display: block !important;
+  }
+}
+
+/* ========================================
+   ANIMACIONES MÓVILES
+   ======================================== */
+@media (max-width: 767px) {
+  @keyframes slideInLeft {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideOutLeft {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .Panel.mobile-open {
+    animation: slideInLeft 0.3s ease;
+  }
+
+  .mobile-panel-overlay.active {
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+/* ========================================
+   PERFORMANCE OPTIMIZATIONS MOBILE
+   ======================================== */
+@media (max-width: 767px) {
+  /* Reducir complejidad visual en móvil */
+  .card:hover {
+    transform: none;
+  }
+
+  /* Simplificar animaciones */
+  * {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+  }
+
+  /* Optimizar scroll */
+  .modal-content,
+  .route-list-content,
+  .building-list-content {
+    -webkit-overflow-scrolling: touch;
+  }
+}

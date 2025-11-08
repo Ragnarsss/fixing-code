@@ -1,0 +1,670 @@
+.route-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.route-form-container {
+  background: white;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.route-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  background: #f8f9fa;
+}
+
+.route-form-header h3 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #7f8c8d;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  color: #e74c3c;
+  transform: rotate(90deg);
+}
+
+.route-form {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.route-selection-section {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 6px;
+  margin: 20px 0;
+  border-left: 4px solid #3498db;
+}
+
+.route-selection-section h4 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+}
+
+.section-description {
+  margin: 0 0 20px 0;
+  color: #7f8c8d;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.map-selection-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.select-btn {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.select-btn:hover {
+  background: #219a52;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.deactivate-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.deactivate-btn:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.point-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.remove-btn,
+.clear-btn {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.remove-btn {
+  background: #f39c12;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.remove-btn:hover:not(:disabled) {
+  background: #e67e22;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(243, 156, 18, 0.3);
+}
+
+.remove-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.clear-btn {
+  background: #e74c3c;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+.clear-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.points-counter {
+  text-align: center;
+  padding: 12px;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #e1e8ed;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.points-hint {
+  font-size: 12px;
+  color: #7f8c8d;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+.selected-points {
+  margin-top: 15px;
+}
+
+.selected-points h5 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+}
+
+.points-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #e1e8ed;
+  border-radius: 4px;
+  background: white;
+}
+
+.point-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #f1f1f1;
+  gap: 10px;
+}
+
+.point-item:last-child {
+  border-bottom: none;
+}
+
+.point-order {
+  font-weight: bold;
+  color: #e74c3c;
+  min-width: 25px;
+}
+
+.point-name {
+  flex: 1;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.point-coords {
+  font-size: 11px;
+  color: #7f8c8d;
+  font-family: monospace;
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.point-type {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: white;
+}
+
+.point-type.inicio {
+  background: #27ae60;
+}
+
+.point-type.fin {
+  background: #e74c3c;
+}
+
+.point-type.intermedio {
+  background: #3498db;
+}
+
+.route-calculation-section {
+  margin: 20px 0;
+}
+
+.calculate-btn {
+  background: #9b59b6;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.calculate-btn:hover {
+  background: #8e44ad;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+}
+
+.route-details {
+  background: #e8f4fd;
+  padding: 20px;
+  border-radius: 6px;
+  margin: 20px 0;
+  border-left: 4px solid #2980b9;
+}
+
+.route-details h4 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+}
+
+.route-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.stat-item {
+  background: white;
+  padding: 12px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 16px;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.cancel-btn {
+  background: #95a5a6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: #7f8c8d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(149, 165, 166, 0.3);
+}
+
+.save-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.save-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .route-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .route-form-container {
+    width: 95%;
+    margin: 10px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .point-actions {
+    flex-direction: column;
+  }
+
+  .point-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .point-coords {
+    font-size: 10px;
+  }
+}
+/* Agrega esto al RouteForm.css */
+.map-unavailable-warning {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.select-btn:disabled {
+  background: #bdc3c7 !important;
+  cursor: not-allowed !important;
+}
+
+.remove-btn:disabled,
+.clear-btn:disabled {
+  background: #bdc3c7 !important;
+  cursor: not-allowed !important;
+}
+
+/* Agrega estos estilos al final del RouteForm.css */
+
+/* Vista minimizada */
+.route-form-container.minimized {
+  width: 350px;
+  max-height: 200px;
+}
+
+.minimized-view {
+  padding: 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.minimized-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.minimized-header h4 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.restore-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.restore-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.minimized-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.minimized-stats {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.minimized-stats span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.distance-preview {
+  color: #27ae60 !important;
+  font-weight: bold;
+}
+
+.minimized-instructions {
+  background: #e8f4fd;
+  padding: 10px;
+  border-radius: 4px;
+  border-left: 3px solid #3498db;
+}
+
+.minimized-instructions p {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #2c3e50;
+}
+
+/* Estilos responsivos para vista minimizada */
+@media (max-width: 768px) {
+  .route-form-container.minimized {
+    width: 90%;
+    max-height: 180px;
+  }
+
+  .minimized-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .minimized-header h4 {
+    font-size: 14px;
+  }
+}
+
+/* Agrega esto al RouteForm.css */
+.selection-instructions {
+  background: #e8f4fd;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  border-left: 4px solid #3498db;
+}
+
+.selection-instructions p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #2c3e50;
+  line-height: 1.4;
+}
+
+.route-structure {
+  font-size: 12px;
+  color: #7f8c8d;
+  margin-left: 8px;
+  font-style: italic;
+}
+
+/* Agrega al final del RouteForm.css */
+
+/* Estilos para la línea temporal */
+.temp-route-line {
+  stroke-dasharray: 10, 10;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Estilos para la línea definitiva */
+.definitive-route-line {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Mejora la visualización de los puntos en la lista */
+.points-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #e1e8ed;
+  border-radius: 4px;
+  background: white;
+  padding: 5px;
+}
+
+.point-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f1f1f1;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.point-item:hover {
+  background-color: #f8f9fa;
+}
+
+.point-order {
+  font-weight: bold;
+  color: #e74c3c;
+  min-width: 25px;
+  text-align: center;
+}
+
+.point-name {
+  flex: 1;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.point-coords {
+  font-size: 11px;
+  color: #7f8c8d;
+  font-family: monospace;
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.point-type {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: white;
+  min-width: 70px;
+  text-align: center;
+}
+
+/* Estilos para los marcadores de ruta */
+.temp-route-point,
+.route-point-marker {
+  z-index: 1000;
+}
+
+/* Estilo para la línea de ruta */
+.route-line {
+  z-index: 500;
+}
+
+/* Mejorar la visualización de puntos en la lista */
+.point-type.intermedio {
+  background: #95a5a6 !important; /* Gris durante selección */
+}
+
+.point-type.inicio {
+  background: #27ae60 !important; /* Verde para inicio */
+}
+
+.point-type.fin {
+  background: #e74c3c !important; /* Rojo para fin */
+}

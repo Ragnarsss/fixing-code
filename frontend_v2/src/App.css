@@ -1,0 +1,27 @@
+/* ========================================
+   APP - LAYOUT PRINCIPAL
+   Frontend - InteractiveMapUCN
+   ======================================== */
+
+.App {
+  height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+  overflow-y: auto; /* Permitir scroll en móvil */
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Mobile: columnas verticales */
+@media (max-width: 767px) {
+  .container {
+    flex-direction: column;
+  }
+}

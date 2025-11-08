@@ -1,0 +1,42 @@
+/* ========================================
+   ESTILOS BASE Y GLOBALES
+   Frontend - InteractiveMapUCN
+   ======================================== */
+
+/* Importar estilos centralizados */
+@import "./styles/common.css";
+@import "./styles/mobile.css";
+
+/* ========================================
+   RESET BASE
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  /* IMPORTANTE: NO usar overflow: hidden en móvil */
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: var(--font-family, Arial, sans-serif);
+}
+
+body {
+  background-color: #f5f5f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   VIEWPORT META (asegurar en index.html)
+   ======================================== */
+/* 
+  Asegurar que index.html tenga:
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+*/
